@@ -1,0 +1,21 @@
+# Dataset and private session material
+/data/
+/session_export.md
+
+# Generated training outputs
+/artifacts/
+/frontend/public/data/dashboard_data.json
+/frontend/public/data/models/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node
+node_modules/
+/frontend/dist/
+
+# Local environment files
+.env
+.DS_Store
