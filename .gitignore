@@ -1,11 +1,10 @@
 # Dataset and private session material
 /data/
 /session_export.md
+/frontend/
 
 # Generated training outputs
 /artifacts/
-/frontend/public/data/dashboard_data.json
-/frontend/public/data/models/
 
 # Python
 __pycache__/
@@ -14,7 +13,6 @@ __pycache__/
 
 # Node
 node_modules/
-/frontend/dist/
 
 # Local environment files
 .env
