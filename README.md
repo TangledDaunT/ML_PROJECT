@@ -1,5 +1,7 @@
 # Crop Pest Image Classification
 
+**Live dashboard:** https://tangleddaunt.github.io/ML_PROJECT/
+
 A reproducible classical machine-learning project for a 12-category crop-pest image dataset. Training exports measured results and artifacts; no example metrics or predictions are bundled.
 
 ## Dataset structure found here

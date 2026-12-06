@@ -194,7 +194,7 @@ export default function App() {
   const [selectedModel, setSelectedModel] = useState("SVM");
 
   useEffect(() => {
-    fetch("/data/dashboard_data.json")
+    fetch(`${import.meta.env.BASE_URL}data/dashboard_data.json`)
       .then((response) => {
         if (!response.ok) throw new Error("Dashboard data not found");
         return response.json();
