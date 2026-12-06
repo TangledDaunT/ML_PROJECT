@@ -1,0 +1,1386 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-06T20:11:47Z",
+  "dataset": {
+    "image_count": 5494,
+    "category_count": 12,
+    "category_counts": {
+      "ants": 499,
+      "bees": 500,
+      "beetle": 416,
+      "catterpillar": 434,
+      "earthworms": 323,
+      "earwig": 466,
+      "grasshopper": 485,
+      "moth": 497,
+      "slug": 391,
+      "snail": 500,
+      "wasp": 498,
+      "weevil": 485
+    },
+    "dimensions": {
+      "unique_count": 303,
+      "most_common": [
+        {
+          "size": "300x200",
+          "count": 1443
+        },
+        {
+          "size": "300x225",
+          "count": 913
+        },
+        {
+          "size": "300x199",
+          "count": 215
+        },
+        {
+          "size": "300x300",
+          "count": 177
+        },
+        {
+          "size": "225x300",
+          "count": 118
+        },
+        {
+          "size": "200x300",
+          "count": 114
+        },
+        {
+          "size": "300x201",
+          "count": 112
+        },
+        {
+          "size": "300x169",
+          "count": 111
+        },
+        {
+          "size": "300x240",
+          "count": 79
+        },
+        {
+          "size": "300x214",
+          "count": 59
+        }
+      ]
+    },
+    "splits": {
+      "train": 3845,
+      "validation": 824,
+      "test": 825,
+      "seed": 42,
+      "strategy": "Stratified 70/15/15 split; validation selects hyperparameters, test is held out."
+    }
+  },
+  "preparation": {
+    "resize": "128 \u00d7 128 pixels",
+    "color": "RGB channel means and standard deviations; normalized 8-bin HSV histograms for hue, saturation, and value.",
+    "texture": "Gray-level co-occurrence matrix (contrast, dissimilarity, homogeneity, energy, correlation at two distances and four angles); uniform local binary pattern histogram.",
+    "shape": "Otsu threshold foreground approximation; area, perimeter, aspect ratio, circularity, solidity, and seven log-transformed Hu moments.",
+    "feature_count": 92,
+    "feature_groups": {
+      "Color": 30,
+      "Texture": 50,
+      "Shape": 12
+    },
+    "feature_names": [
+      "hsv_h_hist_0",
+      "hsv_h_hist_1",
+      "hsv_h_hist_2",
+      "hsv_h_hist_3",
+      "hsv_h_hist_4",
+      "hsv_h_hist_5",
+      "hsv_h_hist_6",
+      "hsv_h_hist_7",
+      "hsv_s_hist_0",
+      "hsv_s_hist_1",
+      "hsv_s_hist_2",
+      "hsv_s_hist_3",
+      "hsv_s_hist_4",
+      "hsv_s_hist_5",
+      "hsv_s_hist_6",
+      "hsv_s_hist_7",
+      "hsv_v_hist_0",
+      "hsv_v_hist_1",
+      "hsv_v_hist_2",
+      "hsv_v_hist_3",
+      "hsv_v_hist_4",
+      "hsv_v_hist_5",
+      "hsv_v_hist_6",
+      "hsv_v_hist_7",
+      "rgb_r_mean",
+      "rgb_r_std",
+      "rgb_g_mean",
+      "rgb_g_std",
+      "rgb_b_mean",
+      "rgb_b_std",
+      "glcm_contrast_d1_a0",
+      "glcm_dissimilarity_d1_a0",
+      "glcm_homogeneity_d1_a0",
+      "glcm_energy_d1_a0",
+      "glcm_correlation_d1_a0",
+      "glcm_contrast_d1_a1",
+      "glcm_dissimilarity_d1_a1",
+      "glcm_homogeneity_d1_a1",
+      "glcm_energy_d1_a1",
+      "glcm_correlation_d1_a1",
+      "glcm_contrast_d1_a2",
+      "glcm_dissimilarity_d1_a2",
+      "glcm_homogeneity_d1_a2",
+      "glcm_energy_d1_a2",
+      "glcm_correlation_d1_a2",
+      "glcm_contrast_d1_a3",
+      "glcm_dissimilarity_d1_a3",
+      "glcm_homogeneity_d1_a3",
+      "glcm_energy_d1_a3",
+      "glcm_correlation_d1_a3",
+      "glcm_contrast_d2_a0",
+      "glcm_dissimilarity_d2_a0",
+      "glcm_homogeneity_d2_a0",
+      "glcm_energy_d2_a0",
+      "glcm_correlation_d2_a0",
+      "glcm_contrast_d2_a1",
+      "glcm_dissimilarity_d2_a1",
+      "glcm_homogeneity_d2_a1",
+      "glcm_energy_d2_a1",
+      "glcm_correlation_d2_a1",
+      "glcm_contrast_d2_a2",
+      "glcm_dissimilarity_d2_a2",
+      "glcm_homogeneity_d2_a2",
+      "glcm_energy_d2_a2",
+      "glcm_correlation_d2_a2",
+      "glcm_contrast_d2_a3",
+      "glcm_dissimilarity_d2_a3",
+      "glcm_homogeneity_d2_a3",
+      "glcm_energy_d2_a3",
+      "glcm_correlation_d2_a3",
+      "lbp_uniform_0",
+      "lbp_uniform_1",
+      "lbp_uniform_2",
+      "lbp_uniform_3",
+      "lbp_uniform_4",
+      "lbp_uniform_5",
+      "lbp_uniform_6",
+      "lbp_uniform_7",
+      "lbp_uniform_8",
+      "lbp_uniform_9",
+      "shape_area_ratio",
+      "shape_perimeter_ratio",
+      "shape_aspect_ratio",
+      "shape_circularity",
+      "shape_solidity",
+      "shape_hu_0",
+      "shape_hu_1",
+      "shape_hu_2",
+      "shape_hu_3",
+      "shape_hu_4",
+      "shape_hu_5",
+      "shape_hu_6"
+    ],
+    "scaling": "StandardScaler is fitted within SVM and KNN pipelines on training data only.",
+    "model_selection": "Candidate parameters are selected by validation macro F1. Final models are refit on train + validation and evaluated once on the held-out test split.",
+    "seed": 42
+  },
+  "models": {
+    "SVM": {
+      "accuracy": 0.3284848484848485,
+      "precision": 0.31796449937722,
+      "recall": 0.32056331621940787,
+      "macro_f1": 0.3151973257919736,
+      "training_time_seconds": 41.248190834,
+      "validation_macro_f1": 0.37522523315204664,
+      "best_params": {
+        "kernel": "rbf",
+        "C": 10.0
+      },
+      "confusion_matrix": [
+        [
+          38,
+          5,
+          3,
+          2,
+          1,
+          5,
+          6,
+          0,
+          0,
+          4,
+          6,
+          5
+        ],
+        [
+          3,
+          48,
+          3,
+          2,
+          0,
+          2,
+          8,
+          0,
+          1,
+          0,
+          6,
+          2
+        ],
+        [
+          2,
+          11,
+          8,
+          6,
+          6,
+          2,
+          5,
+          1,
+          8,
+          7,
+          4,
+          2
+        ],
+        [
+          5,
+          5,
+          3,
+          13,
+          2,
+          7,
+          5,
+          3,
+          5,
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          5,
+          13,
+          1,
+          1,
+          7,
+          7,
+          4,
+          1,
+          0
+        ],
+        [
+          11,
+          7,
+          7,
+          5,
+          4,
+          14,
+          4,
+          3,
+          5,
+          4,
+          2,
+          4
+        ],
+        [
+          11,
+          11,
+          5,
+          8,
+          2,
+          4,
+          16,
+          4,
+          2,
+          4,
+          5,
+          1
+        ],
+        [
+          9,
+          2,
+          2,
+          4,
+          10,
+          4,
+          2,
+          31,
+          0,
+          3,
+          3,
+          5
+        ],
+        [
+          0,
+          3,
+          6,
+          4,
+          8,
+          3,
+          1,
+          4,
+          16,
+          12,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          5,
+          6,
+          3,
+          5,
+          4,
+          10,
+          4,
+          26,
+          0,
+          6
+        ],
+        [
+          9,
+          8,
+          8,
+          7,
+          1,
+          4,
+          6,
+          1,
+          0,
+          5,
+          21,
+          5
+        ],
+        [
+          12,
+          4,
+          7,
+          2,
+          1,
+          4,
+          6,
+          1,
+          1,
+          5,
+          3,
+          27
+        ]
+      ],
+      "per_category": {
+        "ants": {
+          "precision": 0.3584905660377358,
+          "recall": 0.5066666666666667,
+          "f1": 0.4198895027624309,
+          "support": 75
+        },
+        "bees": {
+          "precision": 0.44036697247706424,
+          "recall": 0.64,
+          "f1": 0.5217391304347826,
+          "support": 75
+        },
+        "beetle": {
+          "precision": 0.13114754098360656,
+          "recall": 0.12903225806451613,
+          "f1": 0.13008130081300814,
+          "support": 62
+        },
+        "catterpillar": {
+          "precision": 0.203125,
+          "recall": 0.2,
+          "f1": 0.20155038759689922,
+          "support": 65
+        },
+        "earthworms": {
+          "precision": 0.2549019607843137,
+          "recall": 0.2708333333333333,
+          "f1": 0.26262626262626265,
+          "support": 48
+        },
+        "earwig": {
+          "precision": 0.2545454545454545,
+          "recall": 0.2,
+          "f1": 0.224,
+          "support": 70
+        },
+        "grasshopper": {
+          "precision": 0.25,
+          "recall": 0.2191780821917808,
+          "f1": 0.23357664233576642,
+          "support": 73
+        },
+        "moth": {
+          "precision": 0.47692307692307695,
+          "recall": 0.41333333333333333,
+          "f1": 0.44285714285714284,
+          "support": 75
+        },
+        "slug": {
+          "precision": 0.32653061224489793,
+          "recall": 0.2711864406779661,
+          "f1": 0.2962962962962963,
+          "support": 59
+        },
+        "snail": {
+          "precision": 0.32098765432098764,
+          "recall": 0.3466666666666667,
+          "f1": 0.3333333333333333,
+          "support": 75
+        },
+        "wasp": {
+          "precision": 0.3559322033898305,
+          "recall": 0.28,
+          "f1": 0.31343283582089554,
+          "support": 75
+        },
+        "weevil": {
+          "precision": 0.4426229508196721,
+          "recall": 0.3698630136986301,
+          "f1": 0.40298507462686567,
+          "support": 73
+        }
+      },
+      "feature_importance": null
+    },
+    "Random Forest": {
+      "accuracy": 0.35515151515151516,
+      "precision": 0.32996705398692877,
+      "recall": 0.3445320974661433,
+      "macro_f1": 0.32700469509467245,
+      "training_time_seconds": 5.377981708000007,
+      "validation_macro_f1": 0.3257652058195519,
+      "best_params": {
+        "n_estimators": 200,
+        "max_depth": null
+      },
+      "confusion_matrix": [
+        [
+          31,
+          5,
+          2,
+          1,
+          1,
+          3,
+          6,
+          2,
+          1,
+          6,
+          6,
+          11
+        ],
+        [
+          3,
+          48,
+          1,
+          0,
+          1,
+          2,
+          8,
+          1,
+          3,
+          3,
+          5,
+          0
+        ],
+        [
+          2,
+          11,
+          3,
+          3,
+          3,
+          3,
+          8,
+          4,
+          6,
+          7,
+          8,
+          4
+        ],
+        [
+          4,
+          8,
+          3,
+          12,
+          4,
+          2,
+          10,
+          3,
+          7,
+          2,
+          5,
+          5
+        ],
+        [
+          4,
+          2,
+          0,
+          4,
+          16,
+          0,
+          0,
+          6,
+          3,
+          9,
+          1,
+          3
+        ],
+        [
+          12,
+          10,
+          2,
+          3,
+          2,
+          8,
+          4,
+          8,
+          6,
+          6,
+          3,
+          6
+        ],
+        [
+          7,
+          7,
+          0,
+          2,
+          2,
+          1,
+          25,
+          5,
+          5,
+          7,
+          10,
+          2
+        ],
+        [
+          5,
+          2,
+          0,
+          0,
+          5,
+          3,
+          3,
+          44,
+          3,
+          3,
+          4,
+          3
+        ],
+        [
+          1,
+          3,
+          1,
+          1,
+          12,
+          3,
+          3,
+          5,
+          13,
+          13,
+          1,
+          3
+        ],
+        [
+          4,
+          6,
+          1,
+          5,
+          3,
+          2,
+          2,
+          6,
+          8,
+          29,
+          2,
+          7
+        ],
+        [
+          6,
+          14,
+          2,
+          1,
+          2,
+          4,
+          4,
+          2,
+          1,
+          1,
+          34,
+          4
+        ],
+        [
+          8,
+          5,
+          2,
+          1,
+          1,
+          6,
+          6,
+          5,
+          0,
+          3,
+          6,
+          30
+        ]
+      ],
+      "per_category": {
+        "ants": {
+          "precision": 0.3563218390804598,
+          "recall": 0.41333333333333333,
+          "f1": 0.38271604938271603,
+          "support": 75
+        },
+        "bees": {
+          "precision": 0.39669421487603307,
+          "recall": 0.64,
+          "f1": 0.4897959183673469,
+          "support": 75
+        },
+        "beetle": {
+          "precision": 0.17647058823529413,
+          "recall": 0.04838709677419355,
+          "f1": 0.0759493670886076,
+          "support": 62
+        },
+        "catterpillar": {
+          "precision": 0.36363636363636365,
+          "recall": 0.18461538461538463,
+          "f1": 0.24489795918367346,
+          "support": 65
+        },
+        "earthworms": {
+          "precision": 0.3076923076923077,
+          "recall": 0.3333333333333333,
+          "f1": 0.32,
+          "support": 48
+        },
+        "earwig": {
+          "precision": 0.21621621621621623,
+          "recall": 0.11428571428571428,
+          "f1": 0.14953271028037382,
+          "support": 70
+        },
+        "grasshopper": {
+          "precision": 0.31645569620253167,
+          "recall": 0.3424657534246575,
+          "f1": 0.32894736842105265,
+          "support": 73
+        },
+        "moth": {
+          "precision": 0.4835164835164835,
+          "recall": 0.5866666666666667,
+          "f1": 0.5301204819277109,
+          "support": 75
+        },
+        "slug": {
+          "precision": 0.23214285714285715,
+          "recall": 0.22033898305084745,
+          "f1": 0.22608695652173913,
+          "support": 59
+        },
+        "snail": {
+          "precision": 0.3258426966292135,
+          "recall": 0.38666666666666666,
+          "f1": 0.35365853658536583,
+          "support": 75
+        },
+        "wasp": {
+          "precision": 0.4,
+          "recall": 0.4533333333333333,
+          "f1": 0.425,
+          "support": 75
+        },
+        "weevil": {
+          "precision": 0.38461538461538464,
+          "recall": 0.410958904109589,
+          "f1": 0.3973509933774834,
+          "support": 73
+        }
+      },
+      "feature_importance": [
+        {
+          "feature": "lbp_uniform_9",
+          "importance": 0.016844405731751617
+        },
+        {
+          "feature": "lbp_uniform_0",
+          "importance": 0.016393783468570004
+        },
+        {
+          "feature": "lbp_uniform_2",
+          "importance": 0.015864371442107172
+        },
+        {
+          "feature": "hsv_h_hist_6",
+          "importance": 0.01566935904548404
+        },
+        {
+          "feature": "lbp_uniform_1",
+          "importance": 0.015405486877605191
+        },
+        {
+          "feature": "hsv_h_hist_0",
+          "importance": 0.015322522513669678
+        },
+        {
+          "feature": "lbp_uniform_3",
+          "importance": 0.015200254496339606
+        },
+        {
+          "feature": "shape_hu_0",
+          "importance": 0.014835586749127081
+        },
+        {
+          "feature": "hsv_h_hist_1",
+          "importance": 0.013795204149591653
+        },
+        {
+          "feature": "lbp_uniform_5",
+          "importance": 0.01367368210538214
+        },
+        {
+          "feature": "hsv_h_hist_7",
+          "importance": 0.01358185158806389
+        },
+        {
+          "feature": "lbp_uniform_4",
+          "importance": 0.013353256066724314
+        },
+        {
+          "feature": "hsv_s_hist_0",
+          "importance": 0.013166171686549674
+        },
+        {
+          "feature": "hsv_v_hist_7",
+          "importance": 0.012958432884190667
+        },
+        {
+          "feature": "lbp_uniform_6",
+          "importance": 0.012614226000248644
+        },
+        {
+          "feature": "hsv_v_hist_6",
+          "importance": 0.012598705500653841
+        },
+        {
+          "feature": "hsv_s_hist_6",
+          "importance": 0.012485353942040563
+        },
+        {
+          "feature": "lbp_uniform_7",
+          "importance": 0.012479334508323855
+        },
+        {
+          "feature": "hsv_v_hist_2",
+          "importance": 0.012360592981132542
+        },
+        {
+          "feature": "rgb_g_mean",
+          "importance": 0.012338778553685217
+        }
+      ]
+    },
+    "KNN": {
+      "accuracy": 0.2593939393939394,
+      "precision": 0.25066073728090693,
+      "recall": 0.25485553316629606,
+      "macro_f1": 0.24822888989421646,
+      "training_time_seconds": 0.6489127920000044,
+      "validation_macro_f1": 0.2662011562319135,
+      "best_params": {
+        "n_neighbors": 9,
+        "weights": "distance"
+      },
+      "confusion_matrix": [
+        [
+          21,
+          4,
+          3,
+          1,
+          4,
+          6,
+          3,
+          2,
+          4,
+          6,
+          9,
+          12
+        ],
+        [
+          1,
+          38,
+          2,
+          2,
+          1,
+          2,
+          9,
+          1,
+          2,
+          4,
+          13,
+          0
+        ],
+        [
+          6,
+          9,
+          4,
+          7,
+          3,
+          4,
+          7,
+          2,
+          6,
+          7,
+          4,
+          3
+        ],
+        [
+          6,
+          8,
+          4,
+          10,
+          2,
+          4,
+          6,
+          2,
+          7,
+          5,
+          7,
+          4
+        ],
+        [
+          4,
+          0,
+          1,
+          3,
+          15,
+          5,
+          1,
+          3,
+          5,
+          5,
+          4,
+          2
+        ],
+        [
+          4,
+          8,
+          2,
+          2,
+          6,
+          12,
+          2,
+          9,
+          1,
+          11,
+          4,
+          9
+        ],
+        [
+          5,
+          17,
+          1,
+          5,
+          2,
+          8,
+          14,
+          4,
+          3,
+          8,
+          2,
+          4
+        ],
+        [
+          3,
+          3,
+          2,
+          1,
+          4,
+          4,
+          1,
+          27,
+          4,
+          13,
+          5,
+          8
+        ],
+        [
+          2,
+          1,
+          4,
+          3,
+          7,
+          2,
+          1,
+          4,
+          10,
+          16,
+          4,
+          5
+        ],
+        [
+          4,
+          4,
+          1,
+          4,
+          1,
+          2,
+          3,
+          9,
+          7,
+          26,
+          5,
+          9
+        ],
+        [
+          10,
+          16,
+          3,
+          3,
+          1,
+          9,
+          3,
+          3,
+          2,
+          7,
+          15,
+          3
+        ],
+        [
+          8,
+          5,
+          4,
+          6,
+          0,
+          3,
+          5,
+          3,
+          0,
+          9,
+          8,
+          22
+        ]
+      ],
+      "per_category": {
+        "ants": {
+          "precision": 0.28378378378378377,
+          "recall": 0.28,
+          "f1": 0.28187919463087246,
+          "support": 75
+        },
+        "bees": {
+          "precision": 0.336283185840708,
+          "recall": 0.5066666666666667,
+          "f1": 0.40425531914893614,
+          "support": 75
+        },
+        "beetle": {
+          "precision": 0.12903225806451613,
+          "recall": 0.06451612903225806,
+          "f1": 0.08602150537634409,
+          "support": 62
+        },
+        "catterpillar": {
+          "precision": 0.2127659574468085,
+          "recall": 0.15384615384615385,
+          "f1": 0.17857142857142858,
+          "support": 65
+        },
+        "earthworms": {
+          "precision": 0.32608695652173914,
+          "recall": 0.3125,
+          "f1": 0.3191489361702128,
+          "support": 48
+        },
+        "earwig": {
+          "precision": 0.19672131147540983,
+          "recall": 0.17142857142857143,
+          "f1": 0.183206106870229,
+          "support": 70
+        },
+        "grasshopper": {
+          "precision": 0.2545454545454545,
+          "recall": 0.1917808219178082,
+          "f1": 0.21875,
+          "support": 73
+        },
+        "moth": {
+          "precision": 0.391304347826087,
+          "recall": 0.36,
+          "f1": 0.375,
+          "support": 75
+        },
+        "slug": {
+          "precision": 0.19607843137254902,
+          "recall": 0.1694915254237288,
+          "f1": 0.18181818181818182,
+          "support": 59
+        },
+        "snail": {
+          "precision": 0.2222222222222222,
+          "recall": 0.3466666666666667,
+          "f1": 0.2708333333333333,
+          "support": 75
+        },
+        "wasp": {
+          "precision": 0.1875,
+          "recall": 0.2,
+          "f1": 0.1935483870967742,
+          "support": 75
+        },
+        "weevil": {
+          "precision": 0.2716049382716049,
+          "recall": 0.3013698630136986,
+          "f1": 0.2857142857142857,
+          "support": 73
+        }
+      },
+      "feature_importance": null
+    },
+    "Decision Tree": {
+      "accuracy": 0.2084848484848485,
+      "precision": 0.20440636756621067,
+      "recall": 0.20507838038952989,
+      "macro_f1": 0.2040833444216689,
+      "training_time_seconds": 1.5365059169999995,
+      "validation_macro_f1": 0.20249969356295172,
+      "best_params": {
+        "criterion": "gini",
+        "max_depth": null
+      },
+      "confusion_matrix": [
+        [
+          15,
+          8,
+          5,
+          2,
+          3,
+          5,
+          7,
+          2,
+          3,
+          10,
+          6,
+          9
+        ],
+        [
+          4,
+          28,
+          4,
+          7,
+          0,
+          1,
+          10,
+          4,
+          0,
+          5,
+          10,
+          2
+        ],
+        [
+          7,
+          6,
+          6,
+          6,
+          4,
+          9,
+          2,
+          3,
+          3,
+          1,
+          5,
+          10
+        ],
+        [
+          4,
+          2,
+          3,
+          9,
+          8,
+          2,
+          9,
+          6,
+          2,
+          6,
+          9,
+          5
+        ],
+        [
+          4,
+          3,
+          4,
+          5,
+          10,
+          3,
+          6,
+          3,
+          5,
+          2,
+          1,
+          2
+        ],
+        [
+          8,
+          6,
+          8,
+          6,
+          3,
+          10,
+          5,
+          7,
+          4,
+          9,
+          4,
+          0
+        ],
+        [
+          5,
+          5,
+          3,
+          9,
+          6,
+          3,
+          16,
+          5,
+          3,
+          5,
+          9,
+          4
+        ],
+        [
+          3,
+          4,
+          2,
+          3,
+          3,
+          7,
+          3,
+          22,
+          3,
+          10,
+          5,
+          10
+        ],
+        [
+          5,
+          2,
+          3,
+          7,
+          9,
+          4,
+          3,
+          7,
+          10,
+          6,
+          1,
+          2
+        ],
+        [
+          4,
+          4,
+          4,
+          10,
+          2,
+          7,
+          4,
+          11,
+          7,
+          14,
+          3,
+          5
+        ],
+        [
+          3,
+          11,
+          5,
+          6,
+          2,
+          8,
+          9,
+          2,
+          1,
+          8,
+          16,
+          4
+        ],
+        [
+          16,
+          4,
+          3,
+          7,
+          0,
+          2,
+          4,
+          9,
+          5,
+          3,
+          4,
+          16
+        ]
+      ],
+      "per_category": {
+        "ants": {
+          "precision": 0.19230769230769232,
+          "recall": 0.2,
+          "f1": 0.19607843137254902,
+          "support": 75
+        },
+        "bees": {
+          "precision": 0.3373493975903614,
+          "recall": 0.37333333333333335,
+          "f1": 0.35443037974683544,
+          "support": 75
+        },
+        "beetle": {
+          "precision": 0.12,
+          "recall": 0.0967741935483871,
+          "f1": 0.10714285714285714,
+          "support": 62
+        },
+        "catterpillar": {
+          "precision": 0.11688311688311688,
+          "recall": 0.13846153846153847,
+          "f1": 0.1267605633802817,
+          "support": 65
+        },
+        "earthworms": {
+          "precision": 0.2,
+          "recall": 0.20833333333333334,
+          "f1": 0.20408163265306123,
+          "support": 48
+        },
+        "earwig": {
+          "precision": 0.16393442622950818,
+          "recall": 0.14285714285714285,
+          "f1": 0.15267175572519084,
+          "support": 70
+        },
+        "grasshopper": {
+          "precision": 0.20512820512820512,
+          "recall": 0.2191780821917808,
+          "f1": 0.2119205298013245,
+          "support": 73
+        },
+        "moth": {
+          "precision": 0.2716049382716049,
+          "recall": 0.29333333333333333,
+          "f1": 0.28205128205128205,
+          "support": 75
+        },
+        "slug": {
+          "precision": 0.21739130434782608,
+          "recall": 0.1694915254237288,
+          "f1": 0.19047619047619047,
+          "support": 59
+        },
+        "snail": {
+          "precision": 0.17721518987341772,
+          "recall": 0.18666666666666668,
+          "f1": 0.18181818181818182,
+          "support": 75
+        },
+        "wasp": {
+          "precision": 0.2191780821917808,
+          "recall": 0.21333333333333335,
+          "f1": 0.21621621621621623,
+          "support": 75
+        },
+        "weevil": {
+          "precision": 0.2318840579710145,
+          "recall": 0.2191780821917808,
+          "f1": 0.22535211267605634,
+          "support": 73
+        }
+      },
+      "feature_importance": [
+        {
+          "feature": "lbp_uniform_1",
+          "importance": 0.0282638075725218
+        },
+        {
+          "feature": "shape_hu_0",
+          "importance": 0.02604494771759598
+        },
+        {
+          "feature": "hsv_h_hist_0",
+          "importance": 0.024053939049570407
+        },
+        {
+          "feature": "hsv_h_hist_6",
+          "importance": 0.02311257859031239
+        },
+        {
+          "feature": "glcm_contrast_d2_a0",
+          "importance": 0.022113975519688203
+        },
+        {
+          "feature": "hsv_v_hist_2",
+          "importance": 0.021347625285168294
+        },
+        {
+          "feature": "shape_circularity",
+          "importance": 0.02090322853384589
+        },
+        {
+          "feature": "lbp_uniform_2",
+          "importance": 0.01975573062559236
+        },
+        {
+          "feature": "hsv_s_hist_0",
+          "importance": 0.018725940346309512
+        },
+        {
+          "feature": "hsv_h_hist_1",
+          "importance": 0.01853038380604839
+        },
+        {
+          "feature": "hsv_s_hist_2",
+          "importance": 0.017729334543004807
+        },
+        {
+          "feature": "shape_aspect_ratio",
+          "importance": 0.017726124284003067
+        },
+        {
+          "feature": "hsv_s_hist_1",
+          "importance": 0.017594128393651636
+        },
+        {
+          "feature": "hsv_h_hist_7",
+          "importance": 0.01675817855750373
+        },
+        {
+          "feature": "lbp_uniform_9",
+          "importance": 0.015954004282944852
+        },
+        {
+          "feature": "hsv_v_hist_7",
+          "importance": 0.0157571151532096
+        },
+        {
+          "feature": "hsv_v_hist_0",
+          "importance": 0.01574477931505752
+        },
+        {
+          "feature": "rgb_b_std",
+          "importance": 0.01563817109243598
+        },
+        {
+          "feature": "shape_area_ratio",
+          "importance": 0.01560919318841246
+        },
+        {
+          "feature": "lbp_uniform_3",
+          "importance": 0.01532811740310736
+        }
+      ]
+    }
+  },
+  "samples": [],
+  "prediction": {
+    "available": true,
+    "service": "FastAPI backend; requires the exported model files and label_mapping.json.",
+    "model_names": [
+      "SVM",
+      "Random Forest",
+      "KNN",
+      "Decision Tree"
+    ]
+  }
+}

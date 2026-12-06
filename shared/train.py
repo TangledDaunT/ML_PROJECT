@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import base64
 import json
 import shutil
 import time
@@ -13,7 +12,6 @@ from pathlib import Path
 import cv2
 import joblib
 import numpy as np
-from PIL import Image
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
     accuracy_score,
@@ -106,19 +104,6 @@ def describe_params(name: str, params: tuple) -> dict:
     if name == "KNN":
         return {"n_neighbors": params[0], "weights": params[1]}
     return {"criterion": params[0], "max_depth": params[1]}
-
-
-def thumbnail_data_url(path: Path) -> str:
-    with Image.open(path) as image:
-        image.thumbnail((360, 240))
-        if image.mode not in ("RGB", "L"):
-            image = image.convert("RGB")
-        from io import BytesIO
-
-        buffer = BytesIO()
-        image.save(buffer, format="JPEG", quality=78)
-    encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
-    return f"data:image/jpeg;base64,{encoded}"
 
 
 def run_training(data_dir: Path, output_dir: Path, seed: int = SEED) -> Path:
@@ -227,17 +212,6 @@ def run_training(data_dir: Path, output_dir: Path, seed: int = SEED) -> Path:
         image = cv2.imdecode(np.fromfile(str(path), dtype=np.uint8), cv2.IMREAD_UNCHANGED)
         if image is not None:
             dimensions[f"{image.shape[1]}x{image.shape[0]}"] += 1
-    sample_images = []
-    for category in class_names:
-        sample_path = next(path for path, label in zip(valid_paths, valid_targets) if label == category)
-        sample_images.append(
-            {
-                "category": category,
-                "image": thumbnail_data_url(sample_path),
-                "source": sample_path.name,
-            }
-        )
-
     groups = {
         "Color": [name for name in feature_labels if name.startswith(("hsv_", "rgb_"))],
         "Texture": [name for name in feature_labels if name.startswith(("glcm_", "lbp_"))],
@@ -277,7 +251,7 @@ def run_training(data_dir: Path, output_dir: Path, seed: int = SEED) -> Path:
             "seed": seed,
         },
         "models": dashboard_models,
-        "samples": sample_images,
+        "samples": [],
         "prediction": {
             "available": True,
             "service": "FastAPI backend; requires the exported model files and label_mapping.json.",

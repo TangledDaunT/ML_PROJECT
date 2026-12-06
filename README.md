@@ -13,7 +13,7 @@ The supplied images are nested at `data/archive/<category>/<image>`: 5,494 image
 3. Put your extracted dataset under `MyDrive/CropPestProject/data/`, or let Colab prompt for a dataset ZIP. The notebook scans for image-containing category folders instead of relying on a fixed archive nesting or a hard-coded class list. You can set `DATA_DIR` directly in the notebook if needed.
 4. Run all cells. The notebook reports the detected category counts, extracts descriptors, chooses parameters using validation macro F1, refits on train + validation, and evaluates on the held-out test split. Seed `42` is used by default.
 5. Outputs are saved under `MyDrive/CropPestProject/output/`:
-   - `dashboard_data.json`: actual metrics, split counts, confusion matrices, per-category metrics, tree feature importance, dimensions, and sample thumbnails.
+   - `dashboard_data.json`: actual metrics, split counts, confusion matrices, per-category metrics, tree feature importance, and dimensions. Embedded dataset thumbnails are intentionally excluded.
    - `models/{svm,random_forest,knn,decision_tree}.joblib`: fitted pipelines.
    - `label_mapping.json` and `features.py`: class mapping and reusable processing source.
 
@@ -50,7 +50,6 @@ python3 shared/train.py --data data --output artifacts --seed 42
 - `dataset`: image/category counts, source-dimension summary, and split sizes/seed.
 - `preparation`: preprocessing notes, descriptor counts/groups/names, and model-selection protocol.
 - `models`: test accuracy, macro precision/recall/F1, training time, selected parameters, confusion matrix, per-category metrics, and feature importance (`null` for models without native importances).
-- `samples`: one embedded thumbnail per category.
 - `prediction`: artifact/service requirements.
 
 ## Checks

@@ -1,7 +1,6 @@
 # Dataset and private session material
 /data/
 /session_export.md
-/frontend/
 
 # Generated training outputs
 /artifacts/
@@ -13,6 +12,7 @@ __pycache__/
 
 # Node
 node_modules/
+dist/
 
 # Local environment files
 .env
